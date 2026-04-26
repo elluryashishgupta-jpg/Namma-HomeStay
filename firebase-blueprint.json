@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Homestay": {
+      "title": "Homestay",
+      "description": "Details of a homestay property",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the homestay" },
+        "price": { "type": "string", "description": "Price per night" },
+        "description": { "type": "string", "description": "Description of the property" },
+        "imageUrl": { "type": "string", "description": "URL to the property image" },
+        "menu": { "type": "string", "description": "Today's food menu" },
+        "hostId": { "type": "string", "description": "UID of the host" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "location": { "type": "string", "description": "Location description" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update time" }
+      },
+      "required": ["name", "price", "description", "hostId"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "User inquiry for a homestay",
+      "type": "object",
+      "properties": {
+        "homestayId": { "type": "string" },
+        "name": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["homestayId", "name", "message"]
+    }
+  },
+  "firestore": {
+    "/homestays/{homestayId}": {
+      "schema": "Homestay",
+      "description": "Collection of homestays"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of visitor inquiries"
+    }
+  }
+}
