@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAuth } from './FirebaseProvider';
-import { LogIn, LogOut, Home, PlusCircle, User as UserIcon } from 'lucide-react';
+import { LogIn, LogOut, Home, PlusCircle, User as UserIcon, Star, Inbox } from 'lucide-react';
 import { motion } from 'motion/react';
 import { cn } from '../lib/utils';
 
@@ -34,12 +34,20 @@ export function Layout({ children, onNavigate }: { children: React.ReactNode, on
                   Explore
                 </button>
                 {user && (
-                  <button 
-                    onClick={() => onNavigate('add')}
-                    className="hover:text-natural-primary transition-colors cursor-pointer"
-                  >
-                    Add Property
-                  </button>
+                  <>
+                    <button 
+                      onClick={() => onNavigate('inbox')}
+                      className="hover:text-natural-primary transition-colors cursor-pointer"
+                    >
+                      Inquiry Box
+                    </button>
+                    <button 
+                      onClick={() => onNavigate('add')}
+                      className="hover:text-natural-primary transition-colors cursor-pointer"
+                    >
+                      Add Property
+                    </button>
+                  </>
                 )}
               </div>
               
@@ -75,7 +83,60 @@ export function Layout({ children, onNavigate }: { children: React.ReactNode, on
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      {/* Mobile Bottom Navigation */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-natural-border px-6 py-3 pb-8 flex justify-between items-center text-natural-muted shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
+        <button 
+          onClick={() => onNavigate('home')}
+          className="flex flex-col items-center gap-1 group"
+        >
+          <Home className="size-6 group-active:scale-90 transition-transform" />
+          <span className="text-[10px] font-bold uppercase tracking-wider">Home</span>
+        </button>
+        <button 
+          onClick={() => onNavigate('list')}
+          className="flex flex-col items-center gap-1 group"
+        >
+          <div className="relative">
+            <PlusCircle className="size-6 rotate-45 group-active:scale-90 transition-transform" />
+          </div>
+          <span className="text-[10px] font-bold uppercase tracking-wider">Explore</span>
+        </button>
+        <button 
+          onClick={() => onNavigate('inbox')}
+          className="flex flex-col items-center gap-1 group"
+        >
+          <div className="relative">
+            <Inbox className="size-6 group-active:scale-90 transition-transform" />
+          </div>
+          <span className="text-[10px] font-bold uppercase tracking-wider">Messages</span>
+        </button>
+        <button 
+          onClick={() => onNavigate('add')}
+          className="flex flex-col items-center gap-1 group"
+        >
+          <div className="bg-natural-primary text-white p-2 rounded-xl -mt-8 shadow-xl shadow-natural-primary/30">
+            <PlusCircle className="size-6" />
+          </div>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-natural-primary">Host</span>
+        </button>
+        <div className="flex flex-col items-center gap-1 opacity-40 grayscale cursor-not-allowed">
+          <Star className="size-6" />
+          <span className="text-[10px] font-bold uppercase tracking-wider">Saved</span>
+        </div>
+        <button 
+          onClick={() => user ? logout() : signInWithGoogle()}
+          className="flex flex-col items-center gap-1 group"
+        >
+          {user ? (
+            <img src={user.photoURL || ''} className="size-6 rounded-full border border-natural-border" alt="Profile" />
+          ) : (
+            <UserIcon className="size-6" />
+          )}
+          <span className="text-[10px] font-bold uppercase tracking-wider">{user ? 'Logout' : 'Login'}</span>
+        </button>
+      </div>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-32 md:pb-10">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}

@@ -8,11 +8,24 @@
         "name": { "type": "string", "description": "Name of the homestay" },
         "price": { "type": "string", "description": "Price per night" },
         "description": { "type": "string", "description": "Description of the property" },
-        "imageUrl": { "type": "string", "description": "URL to the property image" },
-        "menu": { "type": "string", "description": "Today's food menu" },
+        "imageUrl": { "type": "string", "description": "Main cover image" },
+        "roomImageUrl": { "type": "string", "description": "Room photo" },
+        "toiletImageUrl": { "type": "string", "description": "Toilet photo" },
+        "farmImageUrl": { "type": "string", "description": "Farm photo" },
+        "todayMenu": { "type": "string", "description": "Today's food menu" },
+        "secretSpots": { "type": "string", "description": "Nearby secret spots" },
         "hostId": { "type": "string", "description": "UID of the host" },
         "phone": { "type": "string", "description": "Contact phone number" },
         "location": { "type": "string", "description": "Location description" },
+        "isVerified": { "type": "boolean" },
+        "verificationChecklist": {
+          "type": "object",
+          "properties": {
+            "cleanliness": { "type": "boolean" },
+            "basicAmenities": { "type": "boolean" },
+            "hospitality": { "type": "boolean" }
+          }
+        },
         "updatedAt": { "type": "string", "format": "date-time", "description": "Last update time" }
       },
       "required": ["name", "price", "description", "hostId"]
@@ -24,6 +37,7 @@
       "properties": {
         "homestayId": { "type": "string" },
         "name": { "type": "string" },
+        "phone": { "type": "string" },
         "message": { "type": "string" },
         "createdAt": { "type": "string", "format": "date-time" }
       },

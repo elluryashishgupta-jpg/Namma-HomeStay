@@ -6,10 +6,20 @@ export interface Homestay {
   price: string;
   description: string;
   imageUrl?: string;
-  menu?: string;
+  roomImageUrl?: string;
+  toiletImageUrl?: string;
+  farmImageUrl?: string;
+  todayMenu?: string;
+  secretSpots?: string;
   hostId: string;
   phone?: string;
   location?: string;
+  isVerified?: boolean;
+  verificationChecklist?: {
+    cleanliness: boolean;
+    basicAmenities: boolean;
+    hospitality: boolean;
+  };
   updatedAt?: Timestamp;
 }
 
@@ -17,6 +27,7 @@ export interface Inquiry {
   id: string;
   homestayId: string;
   name: string;
+  phone?: string;
   message: string;
   createdAt: Timestamp;
 }
